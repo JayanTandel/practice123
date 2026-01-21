@@ -1,0 +1,152 @@
+/* 
+   Visual Style:
+   Dark mode by default, clean minimal design
+   Inspired by macOS Calculator
+*/
+:root {
+  /* Color Palette */
+  --bg-body: #1c1c1c; /* Dark background for the page */
+  --bg-calculator: #000000; /* Black calculator background */
+  --text-display: #ffffff; /* White text for numbers */
+
+  /* Button Colors */
+  --btn-num-bg: #333333; /* Dark gray for numbers */
+  --btn-num-text: #ffffff;
+
+  --btn-op-bg: #ff9f0a; /* Classic operator orange */
+  --btn-op-text: #ffffff;
+
+  --btn-func-bg: #a5a5a5; /* Light gray for top row functions */
+  --btn-func-text: #000000; /* Black text for top row */
+
+  /* Dimensions */
+  --btn-size: 72px; /* Large readable buttons */
+  --btn-gap: 12px; /* Spacing between buttons */
+  --btn-radius: 50%; /* Circular buttons */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+body {
+  background-color: var(--bg-body);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  touch-action: manipulation;
+}
+
+/* 
+   Calculator Container 
+*/
+.calculator {
+  background-color: var(--bg-calculator);
+  width: 100%;
+  max-width: 375px;
+  padding: 20px;
+  border-radius: 40px;
+  box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* 
+   Display Area
+*/
+.display-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  height: 140px;
+  padding: 20px 10px;
+  margin-bottom: 10px;
+  word-wrap: break-word;
+  word-break: break-all;
+}
+
+.previous-expression {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.5rem;
+  min-height: 1.5rem;
+  margin-bottom: 5px;
+}
+
+.current-input {
+  color: var(--text-display);
+  font-size: 3.5rem;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+/* 
+   Grid Layout
+*/
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--btn-gap);
+}
+
+/* General Button Styles */
+button {
+  height: var(--btn-size);
+  border-radius: var(--btn-radius);
+  border: none;
+  font-size: 1.7rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+button:active {
+  filter: brightness(1.3);
+}
+
+/* Specific Button Styles */
+.btn-number {
+  background-color: var(--btn-num-bg);
+  color: var(--btn-num-text);
+}
+
+.btn-operator {
+  background-color: var(--btn-op-bg);
+  color: var(--btn-op-text);
+  font-size: 2rem;
+}
+
+.btn-function {
+  background-color: var(--btn-func-bg);
+  color: var(--btn-func-text);
+  font-weight: 500;
+}
+
+/* The Zero button spans 2 columns */
+.btn-zero {
+  grid-column: span 2;
+  border-radius: 40px;
+  justify-content: flex-start;
+  padding-left: 28px;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 380px) {
+  :root {
+    --btn-size: 60px;
+    --btn-gap: 10px;
+  }
+  .current-input {
+    font-size: 2.8rem;
+  }
+}
