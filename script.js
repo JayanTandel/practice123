@@ -81,10 +81,25 @@ function clear() {
 // =========================================
 
 function handleOperator(op) {
+  if (op === "-") op = "-";
+  if (op === "*") op = "*";
+  if (op === "/") op = "÷";
+
+  if (state.operation !== undefined && 
+      state.previousOperand !== "" && 
+      state.currentOperand !== "" && 
+      state.currentOperand !== "0" || state.currentOperand.includes(".")) {
   // TODO: Implement handleOperator
   // 1. Move currentOperand to previousOperand
   // 2. Set the operation
   console.log("TODO: handleOperator", op);
+
+  if (state.operation === undefined && state.previousOperand !== "") {
+    state.previousOperand = "";
+  }
+
+  state.previousOperand = state.currentOperand;
+  state.operation = op;
 }
 
 function compute() {
