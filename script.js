@@ -124,6 +124,14 @@ function handleCalculate() {
 function handlePercent() {
   // TODO: Implement percent logic
   // e.g. 50% -> 0.5
+  if (displayValue === '0' || displayValue === '') return;
+
+
+  const currentValue = parseFloat(displayValue);
+  const result = currentValue / 100;
+
+  
+  setDisplayValue(String(result));
   console.log("TODO: handlePercent");
 }
 
